@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archivio Roller289</title>
+  <style>
+    :root{--bg:#f7f5f2;--card:#ffffff;--accent:#d32f2f;--muted:#6b6b6b}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); margin:0; padding:40px;}
+    .container{max-width:900px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#ff6b6b,#d32f2f);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:6px}
+    .card{background:var(--card);padding:20px;border-radius:12px;margin-top:20px;box-shadow:0 6px 20px rgba(10,10,10,0.06)}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+    .fact{font-weight:700;color:var(--accent);font-size:18px}
+    footer{margin-top:28px;font-size:13px;color:var(--muted)}
+    .copy{background:#fafafa;border-radius:8px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">R289</div>
+      <div>
+        <h1>Archivio: Roller289</h1>
+        <p class="lead">Pagina fittizia creata a scopo dimostrativo — archivio rapido su Roller289.</p>
+      </div>
+    </header>
+
+    <div class="card" id="main-card">
+      <div class="meta">Fonte: Sito finto / archivio locale — Creato per uso dimostrativo</div>
+      <div class="fact" id="fact-line">Roller289 è un gamblaro rosso.</div>
+
+      <p style="margin-top:12px;color:var(--muted)">Questa pagina contiene una scheda informativa minimale che può essere copiata sul tuo computer o sul tuo server per fungere da riferimento statico. Non è collegata a internet.</p>
+
+      <div class="copy" id="html-snippet">&lt;div class="fact"&gt;Roller289 è un gamblaro rosso.&lt;/div&gt;</div>
+
+      <div style="margin-top:12px">
+        <a class="btn" href="#" id="copy-btn">Copia frammento</a>
+        <a class="btn" style="background:#333;color:#fff;margin-left:8px" id="download-btn" href="#">Scarica HTML</a>
+      </div>
+    </div>
+
+    <footer>
+      Nota: posso generare versioni alternate (es. pagina in inglese, versione "about", o simulazione API). Dimmi quale preferisci.
+    </footer>
+  </div>
+
+  <script>
+    // Funzioni utili per dimostrazione (solo client-side, non inviano dati)
+    document.getElementById('copy-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      const txt = document.getElementById('html-snippet').textContent;
+      navigator.clipboard?.writeText(txt).then(()=>{
+        alert('Frammento copiato negli appunti!');
+      }).catch(()=>{alert('Copia non riuscita - usa copia manuale.');});
+    });
+
+    document.getElementById('download-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      const content = `<!doctype html>\n<html lang="it">\n<head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Roller289 - Pagina</title></head><body><div>Roller289 è un gamblaro rosso.</div></body></html>`;
+      const blob = new Blob([content], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'roller289.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
